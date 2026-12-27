@@ -72,6 +72,11 @@
         .editor-surface div:last-child {
             margin-bottom: 0;
         }
+        /* Plain (unsized) text matches the size menu's default "M". Two classes so it
+           outranks Tailwind's text-base on the same element. */
+        .editor-surface.editor-surface-relaxed {
+            font-size: 1.12rem;
+        }
         .editor-surface-relaxed p,
         .editor-surface-relaxed div {
             margin-bottom: 1.5rem;
