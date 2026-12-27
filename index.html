@@ -114,7 +114,8 @@
 
         const STORAGE_KEYS = {
             mantras: 'morningRitualMantrasContent',
-            lessons: 'morningRitualLessonsContent'
+            lessons: 'morningRitualLessonsContent',
+            commitments: 'morningRitualCommitmentsContent'
         };
 
         const STARTER_CONTENT = {
@@ -127,7 +128,9 @@
                 <p><strong>Weekly reflection prompt:</strong> What strengthened me this week, and what wants more compassion?</p>
                 <p>Capture one lesson you want to carry forward and one belief you are ready to release.</p>
                 <ul><li>Lesson worth keeping</li><li>Pattern to improve</li><li>Next wise step</li></ul>
-            `
+            `,
+            // Empty, so a new device shows the placeholder instead of sample text.
+            commitments: ''
         };
 
         const MODAL_STEP_CONFIG = {
@@ -149,6 +152,17 @@
                 cloudKey: 'morning-lessons',
                 placeholder: 'Capture your lessons, insights, and wisdom here...',
                 editorClassName: 'editor-surface-relaxed'
+            },
+            // Shared by the Morning and Night routines: both use the same cloud note.
+            6: {
+                key: 'commitments',
+                title: 'Core Commitments',
+                headerLabel: 'MORNING RITUAL ⋆ CORE COMMITMENTS',
+                storageKey: STORAGE_KEYS.commitments,
+                cloudKey: 'core-commitments',
+                placeholder: 'Write your core commitments here...',
+                modalWidthClass: 'max-w-4xl',
+                editorPaddingClass: 'px-6 sm:px-10'
             }
         };
 
@@ -1017,7 +1031,7 @@
                 { id: 3, title: "Daily Check-In", description: "Review and affirm your daily commitments and PB journey", link: "https://habits.sadhanas.app/" },
                 { id: 4, title: "Mantras", description: "Connect with your weekly mantras and affirmations" },
                 { id: 5, title: "Lessons & Wisdom", description: "Reflect on key lessons from the past week and integrate them into your practice" },
-                { id: 6, title: "Core Commitments", description: "Align with your deeper wisdom", link: "https://chatgpt.com/g/g-p-6a67f1db60388191b36c076d196af713-personal/c/6ad55959-63f0-83e8-8701-b18e0b120470" },
+                { id: 6, title: "Core Commitments", description: "Align with your deeper wisdom" },
                 { id: 7, title: "D RAM 2025 Review", description: "Review and reflect on your journal entries from one year ago" },
                 { id: 8, title: "PDM Journaling", description: "Process your thoughts through morning journaling" },
                 { id: 9, title: "Check In with Sunny 🌞", description: "Complete your MR checklist and do the PDM with your shiniest one." },

@@ -11,7 +11,7 @@ A guided morning ritual: a single-page app that walks through 10 steps, one scre
 3. Daily Check-In (opens habits.sadhanas.app)
 4. Mantras (built-in notes editor)
 5. Lessons & Wisdom (built-in notes editor)
-6. Core Commitments (opens a ChatGPT project chat)
+6. Core Commitments (built-in notes editor, shared with the Night routine)
 7. D RAM 2025 Review
 8. PDM Journaling
 9. Check In with Sunny 🌞
@@ -25,6 +25,7 @@ Each screen has its own URL: `#/welcome`, `#/step1` … `#/step10`, `#/complete`
 - Babel is pinned to `7.23.9` and the script uses the classic JSX runtime pragma. Newer Babel versions broke the page, so don't unpin it.
 - Mantras and Lessons notes save to the browser's `localStorage` (`morningRitualMantrasContent`, `morningRitualLessonsContent`) as you type, and about a second later to the sadhanas API (`https://api.sadhanas.app/morning-mantras` and `/morning-lessons`, Cloudflare Worker + KV) as `{ html, updatedAt }`. When a note opens, whichever copy was edited last wins; a browser copy replaced by a newer cloud copy is kept under `<key>PreviousLocal`. The API only accepts requests from the origins listed in its `ALLOWED_ORIGINS`, which includes `https://morning.sadhanas.app` but not GitHub Pages, so cloud sync works on the sadhanas.app address only.
 - Each notes window has an **Archive** page (the switch on the right of the formatting bar). "Archive selection" moves the highlighted text to the top of the archive under today's date. Archives are stored and synced exactly like the notes, under `<storageKey>Archive` in the browser and `/morning-mantras-archive` / `/morning-lessons-archive` in the API.
+- Core Commitments is one note shared by both routines: each saves it in its own browser storage, but both sync to the same API key, `/core-commitments` (archive: `/core-commitments-archive`), so the latest edit from either routine is what opens next.
 
 ## Making changes
 
