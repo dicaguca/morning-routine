@@ -124,7 +124,9 @@
         const { useState, useEffect, useMemo, useRef } = React;
 
         const STORAGE_KEYS = {
-            mantras: 'morningRitualMantrasContent',
+            // New browser key since Mantras became shared, so the old Morning-only copy
+            // can't win over the shared note.
+            mantras: 'morningRitualSharedMantrasContent',
             lessons: 'morningRitualLessonsContent',
             commitments: 'morningRitualCommitmentsContent'
         };
@@ -145,12 +147,13 @@
         };
 
         const MODAL_STEP_CONFIG = {
+            // Shared with the Night routine (its note and Archive), like Core Commitments.
             4: {
                 key: 'mantras',
                 title: 'Mantras',
                 headerLabel: 'MORNING RITUAL ⋆ MANTRAS',
                 storageKey: STORAGE_KEYS.mantras,
-                cloudKey: 'morning-mantras',
+                cloudKey: 'night-mantras',
                 placeholder: 'Write your mantras and affirmations here...',
                 modalWidthClass: 'max-w-4xl',
                 editorPaddingClass: 'px-6 sm:px-10'
