@@ -12,7 +12,7 @@ A guided morning ritual: a single-page app that walks through 10 steps, one scre
 4. Mantras (built-in notes editor, shared with the Night routine)
 5. Lessons & Wisdom (built-in notes editor)
 6. Core Commitments (built-in notes editor, shared with the Night routine)
-7. D RAM 2025 Review
+7. D RAM 2026 Review
 8. PDM Journaling
 9. Check In with Sunny 🌞
 10. Start Workday with Stru (opens stru.sadhanas.app)
